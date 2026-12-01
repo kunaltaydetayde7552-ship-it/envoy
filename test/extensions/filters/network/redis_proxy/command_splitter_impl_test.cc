@@ -609,6 +609,10 @@ TEST_F(RedisSingleServerRequestTest, HashFieldExpiryWriteCommandsClassification)
   }
 }
 
+TEST_F(RedisSingleServerRequestTest, HsetexIsClassifiedAsWriteCommand) {
+  EXPECT_FALSE(Common::Redis::SupportedCommands::isReadCommand("hsetex"));
+}
+
 // Verify read classification: httl/hpttl are read commands (not in writeCommands).
 TEST_F(RedisSingleServerRequestTest, HashFieldExpiryReadCommandsClassification) {
   for (const auto* cmd : {"httl", "hpttl", "hexpiretime", "hpexpiretime"}) {
